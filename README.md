@@ -1,73 +1,54 @@
-# Test Project for Notebook Team Interns
+# Test Project for Notebook Team Interns - Tic-Tac-Toe Library
 
-**Task Description:**
+A flexible Tic-Tac-Toe library that separates game logic from UI implementation.
 
-Your task is to implement a Tic-Tac-Toe library that is able to drive a
-game of Tic-Tac-Toe, but leaves it up to users of the library to create the
-UI. 
+## Features
 
-After you have implemented the library, you must use it to create a simple
-command line game of Tic-Tac-Toe.
+- Human and computer players with pluggable AI strategies
+- Multiple coordinate systems (alphanumeric and numeric)
+- Configurable board sizes
+- Type-safe move validation
+- Easy to extend with custom player types and strategies
 
-It should have the following features:
+## Quick Start
 
-1. When starting the game, it should request the names of Player X and 
-   Player 0.
+```kotlin
+val game = TicTacToe.builder()
+    .withBoardSize(3, 3)
+    .withPlayers(
+        HumanPlayer("Alice", Mark.X),
+        ComputerPlayer("Bot", Mark.O, RandomMoveStrategy())
+    )
+    .build()
 
-2. It should print the initial state of the board when players have been named.
+game.makeMove(AlphanumericCoordinate('A', 1))
+println(game)
+```
 
-3. Each player should then switch choosing a position on the board, placing
-   their mark. 
+## Project Structure
 
-4. The game should print the updated board after each player has placed a mark.
+- `lib/` - Core library with game engine and API
+- `app/` - CLI implementation example
+- `notebooks/` - Kotlin Notebook demo
 
-5. When the game is over, the game should print the result of the game.
+## Building
 
-**Bonus Features:**
+```bash
+./gradlew build
+```
 
-6. Make the player type configurable, I.e., it should be possible to choose
-   whether one or both of the players are a human or a computer. The computer
-   can just place marks at random.
+## Running the CLI Game
 
-7. Make the computer opponent a real AI, making intelligent decisions.
+```bash
+./gradlew :app:run
+```
 
-8. Create a Kotlin Notebook that demonstrates how to use the library.
+## Testing
 
+```bash
+./gradlew test
+```
 
-If you have any questions, please contact christian.melchior@jetbrains.com.
+## Demo Notebook
 
-
-**Evaluation Criteria:**
-
-1. Does the code work?
-2. Is the code readable?
-3. Is the code documented?
-4. Are there tests and are they passing?
-5. How easy is it to extend the code with new player types or display formats?
-
-It is more important to make the code readable, documented and tested
-than implementing new features.
-
-
-**Prepare to discuss the following topics:**
-
-- Why does your implementation work?
-
-- Why did you choose your particular implementation? What alternatives did 
-  you consider?
-
-- What are the advantages and disadvantages of your particular implementation?
-
-- Why did you choose the approach to testing you did? What are the advantages 
-  and disadvantages of your particular approach?
-
-It is perfectly fine to use Google, Stack Overflow, OpenAI, Cursor or any other
-resource to solve the problem, but you should be prepared to explain your
-approach to the interviewer.
-
-
-
-
-
-
-
+See [nootebook](notebooks/TicTacToe-Demo.ipynb) for interactive examples of using the library.
