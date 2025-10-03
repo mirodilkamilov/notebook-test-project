@@ -2,6 +2,7 @@ package org.jetbrains.kotlinx.tictactoe.api.engine
 
 sealed class MoveResult {
     object Success : MoveResult()
-    object InvalidMove : MoveResult()
+    object InvalidCoordinate : MoveResult()
+    object CellOccupied : MoveResult()
     object GameAlreadyFinished : MoveResult()
 }
