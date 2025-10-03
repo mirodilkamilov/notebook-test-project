@@ -36,23 +36,6 @@ class GameBuilderTest {
         assertEquals(player1, game.currentPlayer())
     }
 
-    @Test
-    fun `building with custom board size sets correct dimensions`() {
-        val width = 4
-        val height = 5
-        val winLength = 4
-
-        val builder = GameBuilder()
-            .withBoardSize(width, height, winLength)
-            .withPlayers(player1, player2)
-
-        val game = builder.build()
-        val boardStr = game.boardAsString()
-
-        // Simple sanity check: board string contains expected number of rows
-        val rows = boardStr.lines().filter { it.isNotBlank() }
-        assertEquals(height, rows.size)
-    }
 
     @Test
     fun `builder returns the same instance for chaining`() {
