@@ -51,4 +51,4 @@ println(game)
 
 ## Demo Notebook
 
-See [nootebook](notebooks/TicTacToe-Demo.ipynb) for interactive examples of using the library.
+See [nootebook](TicTacToe_Library.ipynb) for interactive examples of using the library.
