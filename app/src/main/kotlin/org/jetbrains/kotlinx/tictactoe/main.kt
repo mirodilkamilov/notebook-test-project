@@ -12,12 +12,12 @@ import org.jetbrains.kotlinx.tictactoe.api.models.strategy.RandomMoveStrategy
 fun main() {
 //    val game = TicTacToe.builder()
 //        .withBoardSize(3, 3)
-//        .withPlayers(HumanPlayer("Mirodil", Mark.X), HumanPlayer("Mirjalol", Mark.O))
+//        .withPlayers(HumanPlayer("Me", Mark.X), HumanPlayer("My brother", Mark.O))
 //        .build()
 
     val game = TicTacToe.builder()
         .withBoardSize(3, 3)
-        .withPlayers(HumanPlayer("Mirodil", Mark.X), ComputerPlayer("Mirjalol", Mark.O, RandomMoveStrategy()))
+        .withPlayers(HumanPlayer("Me", Mark.X), ComputerPlayer("Bot", Mark.O, RandomMoveStrategy()))
         .build()
 
     while (!game.isGameOver()) {

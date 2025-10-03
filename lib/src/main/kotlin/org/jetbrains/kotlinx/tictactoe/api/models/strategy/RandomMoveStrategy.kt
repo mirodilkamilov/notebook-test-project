@@ -4,6 +4,9 @@ import org.jetbrains.kotlinx.tictactoe.api.board.BoardSnapshot
 import org.jetbrains.kotlinx.tictactoe.api.board.Coordinate
 import org.jetbrains.kotlinx.tictactoe.api.board.NumericCoordinate
 
+/**
+ * A simple strategy that selects a random empty cell on the board.
+ */
 class RandomMoveStrategy : AutomatedMoveStrategy {
     override fun selectMove(boardSnapshot: BoardSnapshot): Coordinate {
         val cellsArray = boardSnapshot.toArray()
@@ -21,6 +24,7 @@ class RandomMoveStrategy : AutomatedMoveStrategy {
             throw IllegalStateException("No empty cells available to make a move")
         }
 
+        // Select one empty coordinate at random
         return emptyCoordinates.random()
     }
 }
