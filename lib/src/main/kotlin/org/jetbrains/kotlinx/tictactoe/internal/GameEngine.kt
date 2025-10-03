@@ -6,6 +6,7 @@ import org.jetbrains.kotlinx.tictactoe.api.engine.MoveResult
 import org.jetbrains.kotlinx.tictactoe.api.models.Move
 import org.jetbrains.kotlinx.tictactoe.api.models.players.ComputerPlayer
 import org.jetbrains.kotlinx.tictactoe.api.models.players.Player
+import org.jetbrains.kotlinx.tictactoe.internal.exceptions.InvalidPlayerMoveException
 
 internal class GameEngine(
     private var board: Board,
@@ -52,7 +53,7 @@ internal class GameEngine(
 
     fun executeComputerMove(): Coordinate {
         val currentPlayer = currentPlayer() as? ComputerPlayer
-            ?: throw IllegalStateException("Current player is not a computer")
+            ?: throw InvalidPlayerMoveException("Current player is not a computer")
 
         val coordinate = currentPlayer.moveStrategy.selectMove(board.toBoardSnapshot())
         executeMove(coordinate)
