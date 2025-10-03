@@ -4,21 +4,19 @@ import org.jetbrains.kotlinx.tictactoe.api.board.BoardSnapshot
 import org.jetbrains.kotlinx.tictactoe.api.board.Coordinate
 import org.jetbrains.kotlinx.tictactoe.api.board.Mark
 
-internal data class Board(
+internal class Board(
     val width: Int = 3,
     val height: Int = 3,
     val winLength: Int = 3, // win length condition (vertical, horizontal, diagonal)
-    val cells: Array<Mark?> = arrayOfNulls(width * height)
 ) {
+    val cells: Array<Mark?>
+    
     init {
         require(width > 0 && height > 0 && winLength > 0) { "Board width, height, winLength must be positive" }
         require(width < 11 && height < 11) { "Only board sizes with less than 11 supported" }
         require(winLength <= width || winLength <= height) { "winLength cannot be larger than both width and height of the board" }
-    }
 
-
-    fun getCell(coordinate: Coordinate): Mark? {
-        return cells[coordinate.toIndex(width)]
+        cells = arrayOfNulls(width * height)
     }
 
     fun setCell(coordinate: Coordinate, mark: Mark) {
@@ -35,10 +33,6 @@ internal data class Board(
 
     fun toBoardSnapshot(): BoardSnapshot {
         return BoardSnapshotImpl(width, height, winLength, cells)
-    }
-
-    fun getEmptyCells(): Array<Mark?> {
-        return cells.filter { it == null }.toTypedArray()
     }
 
     override fun toString(): String {

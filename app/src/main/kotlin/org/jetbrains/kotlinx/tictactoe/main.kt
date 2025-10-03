@@ -12,12 +12,12 @@ import org.jetbrains.kotlinx.tictactoe.api.models.strategy.RandomMoveStrategy
 fun main() {
 //    val game = TicTacToe.builder()
 //        .withBoardSize(3, 3)
-//        .withPlayers(HumanPlayer("Me", Mark.X), HumanPlayer("My brother", Mark.O))
+//        .withPlayers(HumanPlayer("Mirodil", Mark.X), HumanPlayer("My brother", Mark.O))
 //        .build()
 
     val game = TicTacToe.builder()
         .withBoardSize(3, 3)
-        .withPlayers(HumanPlayer("Me", Mark.X), ComputerPlayer("Bot", Mark.O, RandomMoveStrategy()))
+        .withPlayers(HumanPlayer("Mirodil", Mark.X), ComputerPlayer("Bot", Mark.O, RandomMoveStrategy()))
         .build()
 
     while (!game.isGameOver()) {
@@ -25,10 +25,15 @@ fun main() {
         println("\nCurrent player: ${game.currentPlayer().name} (${game.currentPlayer().mark})")
 
         print("Enter move (e.g., A1): ")
-        val input = readlnOrNull() ?: continue
+        val input = readlnOrNull()?.trim()?.uppercase() ?: continue
 
         try {
-            val coordinate = AlphanumericCoordinate(input[0], input[1].toString().toInt())
+            // Regex: letter + one or more digits
+            val match = Regex("""^([A-Z])(\d+)$""").matchEntire(input)
+                ?: throw IllegalArgumentException("✗ Invalid format. Use e.g., A1, B3, C10.")
+
+            val (letter, number) = match.destructured
+            val coordinate = AlphanumericCoordinate(letter[0], number.toInt())
 
             when (game.makeMove(coordinate)) {
                 MoveResult.Success -> println("✓ Move accepted")
@@ -37,7 +42,7 @@ fun main() {
                 MoveResult.GameAlreadyFinished -> println("✗ Game is over")
             }
         } catch (e: IllegalArgumentException) {
-            println("✗ Invalid format. Use A1, B2, C3, etc.")
+            println(e.message)
         }
     }
 
