@@ -1,5 +1,8 @@
 package org.jetbrains.kotlinx.tictactoe.api.board
 
 interface Coordinate {
-    fun toIndex(boardWidth: Int): Int
+    val rowIndex: Int
+    val columnIndex: Int
+
+    fun toIndex(boardWidth: Int): Int = rowIndex * boardWidth + columnIndex
 }
