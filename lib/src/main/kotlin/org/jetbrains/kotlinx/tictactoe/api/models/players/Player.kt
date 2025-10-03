@@ -1,10 +1,11 @@
 package org.jetbrains.kotlinx.tictactoe.api.models.players
 
+import org.jetbrains.kotlinx.tictactoe.api.board.Mark
+
 
 sealed interface Player {
-    val id: String
     val name: String
-    val mark: String
+    val mark: Mark
 
-    fun copy(mark: String): Player
+    fun copy(mark: Mark): Player
 }

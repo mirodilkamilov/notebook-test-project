@@ -1,39 +1,78 @@
 package org.jetbrains.kotlinx.tictactoe.internal
 
-import org.jetbrains.kotlinx.tictactoe.api.board.Board
 import org.jetbrains.kotlinx.tictactoe.api.board.Coordinate
 import org.jetbrains.kotlinx.tictactoe.api.engine.GameResult
 import org.jetbrains.kotlinx.tictactoe.api.engine.MoveResult
+import org.jetbrains.kotlinx.tictactoe.api.models.Move
+import org.jetbrains.kotlinx.tictactoe.api.models.players.ComputerPlayer
 import org.jetbrains.kotlinx.tictactoe.api.models.players.Player
-import java.util.*
 
-class GameEngine(
-    val gameId: String = UUID.randomUUID().toString(),
-    val board: Board,
-    private var players: List<Player>,
-    private val gameState: GameState = GameState(
-        board = board,
-        currentPlayer = players.first(),
-        gameResult = GameResult.InProgress
-    )
+internal class GameEngine(
+    private var board: Board,
+    private var players: List<Player>
 ) {
-    fun addPlayer(player: Player): Unit {
-        TODO()
-    }
+    private var currentState = GameState.initial(board, players)
+    private var currentPlayer = players[currentState.currentPlayerIndex]
+        get() = players[currentState.currentPlayerIndex]
+    private val moveHistory = mutableListOf<Move>()
+    private val winDetector = WinDetector(board, players)
 
     fun currentPlayer(): Player {
-        TODO()
+        return currentPlayer
     }
 
-    fun move(player: Player, coordinate: Coordinate): MoveResult {
-        TODO()
+    fun executeMove(coordinate: Coordinate): MoveResult {
+        if (isGameOver()) {
+            return MoveResult.GameAlreadyFinished
+        }
+
+        if (!isValidCoordinate(coordinate)) {
+            return MoveResult.InvalidCoordinate
+        }
+
+        if (board.isCellFull(coordinate)) {
+            return MoveResult.CellOccupied
+        }
+
+        // Execute the move
+        moveHistory.add(Move(currentPlayer, coordinate))
+        currentState.setMove(coordinate, currentPlayer.mark)
+
+        // Check for game end
+        val result = winDetector.checkResult()
+        currentState.setResult(result)
+
+        // Switch turn if game continues
+        if (result == GameResult.InProgress) {
+            currentState.setNextPlayer()
+        }
+
+        return MoveResult.Success
     }
 
-    fun reset(): Unit {
-        TODO()
+    fun executeComputerMove(): Coordinate {
+        val currentPlayer = currentPlayer() as? ComputerPlayer
+            ?: throw IllegalStateException("Current player is not a computer")
+
+        val coordinate = currentPlayer.moveStrategy.selectMove(board.toBoardSnapshot())
+        executeMove(coordinate)
+
+        return coordinate
     }
 
-    private fun checkWinCondition(gameState: GameState, winLength: Int): GameResult {
-        TODO()
+    fun result(): GameResult {
+        return currentState.result
     }
+
+    fun isGameOver(): Boolean = currentState.result != GameResult.InProgress
+
+    fun boardAsString(): String = currentState.boardAsString()
+
+    fun moveHistory(): List<Move> = moveHistory.toList()
+
+    private fun isValidCoordinate(coordinate: Coordinate): Boolean {
+        return coordinate.rowIndex in 0 until board.width &&
+                coordinate.columnIndex in 0 until board.height
+    }
+
 }
